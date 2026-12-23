@@ -2,11 +2,12 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<title>Tink-Her-Hack 5.0 Roadshow — Kottayam</title>
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="color-scheme" content="dark">
 <meta name="supported-color-schemes" content="dark">
-<meta name="description" content="Interactive web page for the Tink-Her-Hack 5.0 Roadshow in Kottayam, featuring roadshow details, events, competitions, and stalls.">
+<meta name="theme-color" content="#1E131A">
+<style>:root{color-scheme:dark}html{background-color:#1E131A}@supports not ((-webkit-background-clip:text) or (background-clip:text)){h1,h2,.info h2,.page.txt p{background:none!important;color:#FFE678!important;-webkit-text-fill-color:currentColor!important}}</style>
+<title>Tink-Her-Hack 5.0 Roadshow — Kottayam</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <style>
 html,body{margin:0;height:100%;background:#1E131A;overflow:hidden}
 iframe{position:fixed;inset:0;width:100%;height:100%;border:0;background:#1E131A;opacity:0;transition:opacity .35s ease}
@@ -23,16 +24,18 @@ iframe.on{opacity:1}
 <script>window.__go=function(u){parent.postMessage({thhGo:String(u)},"*")};<\/script>
 
 <meta charset="utf-8">
+<meta name="color-scheme" content="dark">
+<meta name="supported-color-schemes" content="dark">
+<meta name="theme-color" content="#1E131A">
+<style>:root{color-scheme:dark}html{background-color:#1E131A}@supports not ((-webkit-background-clip:text) or (background-clip:text)){h1,h2,.info h2,.page.txt p{background:none!important;color:#FFE678!important;-webkit-text-fill-color:currentColor!important}}</style>
 <title>Tink-Her-Hack 5.0 Roadshow — Kottayam</title>
 <meta name="claude:search" content="Entry splash page for the Tink-Her-Hack 5.0 Roadshow in Kottayam. A dark twilight screen with a huge italic gold 'Roadshow' title, floating keywords, drifting sparkles and a button that bursts into golden and rose sparkles. Also called an event landing or hackathon welcome screen.">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="color-scheme" content="dark">
-<meta name="supported-color-schemes" content="dark">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@1,9..144,400;1,9..144,600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
-:root{color-scheme:dark;forced-color-adjust:none;
+:root{
   --bg:#1E131A;--bg2:#23161E;--deep:#2E1D27;--surface:#2E1D27;
   --cream:#F6EFE6;--ivory:#DFD3C5;--gold:#E2BE88;--rose:#C97A7A;
   box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);
@@ -192,15 +195,11 @@ h1 span{display:block}
 .hud .hh{transform-origin:12px 12px;animation:spin 5s linear infinite}
 @media (max-width:820px){
   body{overflow-y:auto}
-  main{display:block;height:auto;min-height:100%;padding:5.5vh 5vw 14vh}
-  .center{padding:1vh 0 3vh}
-  .side{height:auto;display:flex;flex-wrap:wrap;gap:.55rem;justify-content:center;margin-top:1.2rem}
+  main{display:block;height:auto;min-height:100%;padding:6vh 5vw 14vh}
+  .side{height:auto;display:flex;flex-wrap:wrap;gap:.6rem;justify-content:center;margin-top:1.6rem}
   .pill{position:static;animation:none}
-  .pill::after{display:none}
-  .mono{opacity:.07;z-index:0}
-  .orn{display:none}
+  .mono{opacity:.14}
   .eyebrow i,.place i{display:none}
-  h1{text-shadow:0 0 24px #E2BE8855}
 }
 @media (prefers-reduced-motion:reduce){
   *,*::before,*::after{animation:none!important;transition:none!important}
@@ -321,11 +320,10 @@ h1 span{display:block}
     n.style.left=x+'px';n.style.top=y+'px';
     if(!keep||!canHover)noteT1=setTimeout(()=>{hovering=false;hideNote()},keep?6000:4200);
   }
-  const spEl=document.getElementById('spark');
   document.querySelectorAll('.pill').forEach(p=>{
     const fire=keep=>{const r=p.getBoundingClientRect();const x=r.left+r.width/2,y=r.top+r.height/2;ring(x,y);wave(x,y,520);burst(x,y,16);note(p,keep)};
     let lastT=0;
-    const enter=()=>{hovering=true;if(spEl)spEl.classList.remove('on');lastT=Date.now();fire(true)};
+    const enter=()=>{hovering=true;sp.classList.remove('on');lastT=Date.now();fire(true)};
     const leave=()=>{hovering=false;hideNote()};
     p.addEventListener('mouseenter',enter);p.addEventListener('focus',enter);
     p.addEventListener('mouseleave',leave);p.addEventListener('blur',leave);
@@ -464,7 +462,7 @@ h1 span{display:block}
     moteRAF=requestAnimationFrame(motesLoop);
   }
   function startStory(){
-    if(storyOn)return;storyOn=true;ended=false;hovering=true;hideNote();if(spEl)spEl.classList.remove('on');
+    if(storyOn)return;storyOn=true;ended=false;hovering=true;hideNote();sp.classList.remove('on');
     lastCap=-2;layout();
     story.setAttribute('aria-hidden','false');story.classList.add('on');
     if(reduce){
@@ -527,13 +525,15 @@ h1 span{display:block}
 <script>window.__go=function(u){parent.postMessage({thhGo:String(u)},"*")};<\/script>
 
 <meta charset="utf-8">
-<title>TINK-HER-HACK 5.0 Roadshow — Kottayam</title>
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="color-scheme" content="dark">
 <meta name="supported-color-schemes" content="dark">
+<meta name="theme-color" content="#1E131A">
+<style>:root{color-scheme:dark}html{background-color:#1E131A}@supports not ((-webkit-background-clip:text) or (background-clip:text)){h1,h2,.info h2,.page.txt p{background:none!important;color:#FFE678!important;-webkit-text-fill-color:currentColor!important}}</style>
+<title>TINK-HER-HACK 5.0 Roadshow — Kottayam</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@1,9..144,500;1,9..144,800&family=Inter:wght@500;600&display=swap" rel="stylesheet">
 <style>
-:root{color-scheme:dark;forced-color-adjust:none;--sw:clamp(165px,19vw,210px);--bg:#1E131A;--bg2:#23161E;--deep:#2E1D27;--y:#FFD447;--y2:#FFE678;--p:#FF6FA5;--p2:#FF86AD}
+:root{--sw:clamp(165px,19vw,210px);--bg:#1E131A;--bg2:#23161E;--deep:#2E1D27;--y:#FFD447;--y2:#FFE678;--p:#FF6FA5;--p2:#FF86AD}
 *{box-sizing:border-box}
 html{background:var(--bg)}
 body{margin:0;min-height:100vh;background:radial-gradient(ellipse at 50% 25%,var(--deep),var(--bg2) 50%,var(--bg));color:#F6EFE6;font-family:'Inter',system-ui,sans-serif;overflow-x:hidden;padding:env(safe-area-inset-top,0) 0 env(safe-area-inset-bottom,0);animation:in 1s ease both}
@@ -689,13 +689,15 @@ addEventListener('pageshow',()=>veil.classList.remove('on'));
 <script>window.__go=function(u){parent.postMessage({thhGo:String(u)},"*")};<\/script>
 
 <meta charset="utf-8">
-<title>The Roadshow — TINK-HER-HACK 5.0 Kottayam</title>
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="color-scheme" content="dark">
 <meta name="supported-color-schemes" content="dark">
+<meta name="theme-color" content="#1E131A">
+<style>:root{color-scheme:dark}html{background-color:#1E131A}@supports not ((-webkit-background-clip:text) or (background-clip:text)){h1,h2,.info h2,.page.txt p{background:none!important;color:#FFE678!important;-webkit-text-fill-color:currentColor!important}}</style>
+<title>The Roadshow — TINK-HER-HACK 5.0 Kottayam</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@1,9..144,500;1,9..144,800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
-:root{color-scheme:dark;forced-color-adjust:none;--bg:#1E131A;--bg2:#23161E;--deep:#2E1D27;--y:#FFD447;--y2:#FFE678;--p:#FF6FA5;--p2:#FF86AD;--txt:#F6EFE6;--mut:#DCCBD2}
+:root{--bg:#1E131A;--bg2:#23161E;--deep:#2E1D27;--y:#FFD447;--y2:#FFE678;--p:#FF6FA5;--p2:#FF86AD;--txt:#F6EFE6;--mut:#DCCBD2}
 *{box-sizing:border-box}
 html{background:var(--bg);scroll-behavior:smooth}
 body{margin:0;min-height:100vh;background:radial-gradient(ellipse at 50% 15%,var(--deep),var(--bg2) 45%,var(--bg));color:var(--txt);font-family:'Inter',system-ui,sans-serif;overflow-x:hidden;padding:env(safe-area-inset-top,0) 0 env(safe-area-inset-bottom,0);animation:in .9s ease both}
@@ -996,13 +998,15 @@ addEventListener('pageshow',()=>veil.classList.remove('on'));
 <script>window.__go=function(u){parent.postMessage({thhGo:String(u)},"*")};<\/script>
 
 <meta charset="utf-8">
-<title>Events — Tink-Her-Hack 5.0 Roadshow Kottayam</title>
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="color-scheme" content="dark">
 <meta name="supported-color-schemes" content="dark">
+<meta name="theme-color" content="#1E131A">
+<style>:root{color-scheme:dark}html{background-color:#1E131A}@supports not ((-webkit-background-clip:text) or (background-clip:text)){h1,h2,.info h2,.page.txt p{background:none!important;color:#FFE678!important;-webkit-text-fill-color:currentColor!important}}</style>
+<title>Events — TinkerHack 5.0 Roadshow Kottayam</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@1,9..144,500;1,9..144,800&family=Inter:wght@500;600&display=swap" rel="stylesheet">
 <style>
-:root{color-scheme:dark;forced-color-adjust:none;--bg:#1E131A;--bg2:#23161E;--deep:#2E1D27;--y:#FFD447;--y2:#FFE678;--p:#FF6FA5;--p2:#FF86AD;--txt:#F6EFE6;--mut:#DCCBD2}
+:root{--bg:#1E131A;--bg2:#23161E;--deep:#2E1D27;--y:#FFD447;--y2:#FFE678;--p:#FF6FA5;--p2:#FF86AD;--txt:#F6EFE6;--mut:#DCCBD2}
 *{box-sizing:border-box}
 html,body{height:100%}
 body{margin:0;background:radial-gradient(ellipse at 50% 45%,var(--deep),var(--bg2) 45%,var(--bg));color:var(--txt);font-family:'Inter',system-ui,sans-serif;overflow-x:hidden;display:flex;flex-direction:column;padding:env(safe-area-inset-top,0) 0 env(safe-area-inset-bottom,0);animation:in .9s ease both}
@@ -1086,13 +1090,15 @@ addEventListener('pageshow',()=>veil.classList.remove('on'));
 <script>window.__go=function(u){parent.postMessage({thhGo:String(u)},"*")};<\/script>
 
 <meta charset="utf-8">
-<title>Competitions — Tink-Her-Hack 5.0 Roadshow Kottayam</title>
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="color-scheme" content="dark">
 <meta name="supported-color-schemes" content="dark">
+<meta name="theme-color" content="#1E131A">
+<style>:root{color-scheme:dark}html{background-color:#1E131A}@supports not ((-webkit-background-clip:text) or (background-clip:text)){h1,h2,.info h2,.page.txt p{background:none!important;color:#FFE678!important;-webkit-text-fill-color:currentColor!important}}</style>
+<title>Competitions — TinkerHack 5.0 Roadshow Kottayam</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@1,9..144,500;1,9..144,800&family=Inter:wght@500;600&display=swap" rel="stylesheet">
 <style>
-:root{color-scheme:dark;forced-color-adjust:none;--bg:#1E131A;--bg2:#23161E;--deep:#2E1D27;--y:#FFD447;--y2:#FFE678;--p:#FF6FA5;--p2:#FF86AD;--txt:#F6EFE6;--mut:#DCCBD2}
+:root{--bg:#1E131A;--bg2:#23161E;--deep:#2E1D27;--y:#FFD447;--y2:#FFE678;--p:#FF6FA5;--p2:#FF86AD;--txt:#F6EFE6;--mut:#DCCBD2}
 *{box-sizing:border-box}
 html,body{height:100%}
 body{margin:0;background:radial-gradient(ellipse at 50% 45%,var(--deep),var(--bg2) 45%,var(--bg));color:var(--txt);font-family:'Inter',system-ui,sans-serif;overflow-x:hidden;display:flex;flex-direction:column;padding:env(safe-area-inset-top,0) 0 env(safe-area-inset-bottom,0);animation:in .9s ease both}
@@ -1176,13 +1182,15 @@ addEventListener('pageshow',()=>veil.classList.remove('on'));
 <script>window.__go=function(u){parent.postMessage({thhGo:String(u)},"*")};<\/script>
 
 <meta charset="utf-8">
-<title>Stalls — Tink-Her-Hack 5.0 Roadshow Kottayam</title>
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="color-scheme" content="dark">
 <meta name="supported-color-schemes" content="dark">
+<meta name="theme-color" content="#1E131A">
+<style>:root{color-scheme:dark}html{background-color:#1E131A}@supports not ((-webkit-background-clip:text) or (background-clip:text)){h1,h2,.info h2,.page.txt p{background:none!important;color:#FFE678!important;-webkit-text-fill-color:currentColor!important}}</style>
+<title>Stalls — TinkerHack 5.0 Roadshow Kottayam</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@1,9..144,500;1,9..144,800&family=Inter:wght@500;600&display=swap" rel="stylesheet">
 <style>
-:root{color-scheme:dark;forced-color-adjust:none;--bg:#1E131A;--bg2:#23161E;--deep:#2E1D27;--y:#FFD447;--y2:#FFE678;--p:#FF6FA5;--p2:#FF86AD;--txt:#F6EFE6;--mut:#DCCBD2}
+:root{--bg:#1E131A;--bg2:#23161E;--deep:#2E1D27;--y:#FFD447;--y2:#FFE678;--p:#FF6FA5;--p2:#FF86AD;--txt:#F6EFE6;--mut:#DCCBD2}
 *{box-sizing:border-box}
 html,body{height:100%}
 body{margin:0;background:radial-gradient(ellipse at 50% 45%,var(--deep),var(--bg2) 45%,var(--bg));color:var(--txt);font-family:'Inter',system-ui,sans-serif;overflow-x:hidden;display:flex;flex-direction:column;padding:env(safe-area-inset-top,0) 0 env(safe-area-inset-bottom,0);animation:in .9s ease both}
@@ -1265,13 +1273,15 @@ addEventListener('pageshow',()=>veil.classList.remove('on'));
 <head>
 <script>window.__go=function(u){parent.postMessage({thhGo:String(u)},"*")};<\/script>
 <meta charset="utf-8">
-<title>Know TinkerHub — TINK-HER-HACK 5.0 Roadshow Kottayam</title>
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="color-scheme" content="dark">
 <meta name="supported-color-schemes" content="dark">
+<meta name="theme-color" content="#1E131A">
+<style>:root{color-scheme:dark}html{background-color:#1E131A}@supports not ((-webkit-background-clip:text) or (background-clip:text)){h1,h2,.info h2,.page.txt p{background:none!important;color:#FFE678!important;-webkit-text-fill-color:currentColor!important}}</style>
+<title>Know TinkerHub — TINK-HER-HACK 5.0 Roadshow Kottayam</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@1,9..144,500;1,9..144,800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
-:root{color-scheme:dark;forced-color-adjust:none;--bg:#1E131A;--bg2:#23161E;--deep:#2E1D27;--y:#FFD447;--y2:#FFE678;--p:#FF6FA5;--p2:#FF86AD;--txt:#F6EFE6;--mut:#DCCBD2}
+:root{--bg:#1E131A;--bg2:#23161E;--deep:#2E1D27;--y:#FFD447;--y2:#FFE678;--p:#FF6FA5;--p2:#FF86AD;--txt:#F6EFE6;--mut:#DCCBD2}
 *{box-sizing:border-box}
 html{background:var(--bg);scroll-behavior:smooth}
 body{margin:0;min-height:100vh;background:radial-gradient(ellipse at 50% 15%,var(--deep),var(--bg2) 45%,var(--bg));color:var(--txt);font-family:'Inter',system-ui,sans-serif;overflow-x:hidden;padding:env(safe-area-inset-top,0) 0 env(safe-area-inset-bottom,0);animation:in .9s ease both}
