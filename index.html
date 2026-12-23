@@ -4,6 +4,8 @@
 <meta charset="utf-8">
 <title>Tink-Her-Hack 5.0 Roadshow — Kottayam</title>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="dark">
+<meta name="description" content="Interactive web page for the Tink-Her-Hack 5.0 Roadshow in Kottayam, featuring roadshow details, events, competitions, and stalls.">
 <style>
 html,body{margin:0;height:100%;background:#1E131A;overflow:hidden}
 iframe{position:fixed;inset:0;width:100%;height:100%;border:0;background:#1E131A;opacity:0;transition:opacity .35s ease}
@@ -187,11 +189,15 @@ h1 span{display:block}
 .hud .hh{transform-origin:12px 12px;animation:spin 5s linear infinite}
 @media (max-width:820px){
   body{overflow-y:auto}
-  main{display:block;height:auto;min-height:100%;padding:6vh 5vw 14vh}
-  .side{height:auto;display:flex;flex-wrap:wrap;gap:.6rem;justify-content:center;margin-top:1.6rem}
+  main{display:block;height:auto;min-height:100%;padding:5.5vh 5vw 14vh}
+  .center{padding:1vh 0 3vh}
+  .side{height:auto;display:flex;flex-wrap:wrap;gap:.55rem;justify-content:center;margin-top:1.2rem}
   .pill{position:static;animation:none}
-  .mono{opacity:.14}
+  .pill::after{display:none}
+  .mono{opacity:.07;z-index:0}
+  .orn{display:none}
   .eyebrow i,.place i{display:none}
+  h1{text-shadow:0 0 24px #E2BE8855}
 }
 @media (prefers-reduced-motion:reduce){
   *,*::before,*::after{animation:none!important;transition:none!important}
@@ -312,10 +318,11 @@ h1 span{display:block}
     n.style.left=x+'px';n.style.top=y+'px';
     if(!keep||!canHover)noteT1=setTimeout(()=>{hovering=false;hideNote()},keep?6000:4200);
   }
+  const spEl=document.getElementById('spark');
   document.querySelectorAll('.pill').forEach(p=>{
     const fire=keep=>{const r=p.getBoundingClientRect();const x=r.left+r.width/2,y=r.top+r.height/2;ring(x,y);wave(x,y,520);burst(x,y,16);note(p,keep)};
     let lastT=0;
-    const enter=()=>{hovering=true;sp.classList.remove('on');lastT=Date.now();fire(true)};
+    const enter=()=>{hovering=true;if(spEl)spEl.classList.remove('on');lastT=Date.now();fire(true)};
     const leave=()=>{hovering=false;hideNote()};
     p.addEventListener('mouseenter',enter);p.addEventListener('focus',enter);
     p.addEventListener('mouseleave',leave);p.addEventListener('blur',leave);
@@ -454,7 +461,7 @@ h1 span{display:block}
     moteRAF=requestAnimationFrame(motesLoop);
   }
   function startStory(){
-    if(storyOn)return;storyOn=true;ended=false;hovering=true;hideNote();sp.classList.remove('on');
+    if(storyOn)return;storyOn=true;ended=false;hovering=true;hideNote();if(spEl)spEl.classList.remove('on');
     lastCap=-2;layout();
     story.setAttribute('aria-hidden','false');story.classList.add('on');
     if(reduce){
@@ -982,7 +989,7 @@ addEventListener('pageshow',()=>veil.classList.remove('on'));
 <script>window.__go=function(u){parent.postMessage({thhGo:String(u)},"*")};<\/script>
 
 <meta charset="utf-8">
-<title>Events — TinkerHack 5.0 Roadshow Kottayam</title>
+<title>Events — Tink-Her-Hack 5.0 Roadshow Kottayam</title>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@1,9..144,500;1,9..144,800&family=Inter:wght@500;600&display=swap" rel="stylesheet">
 <style>
@@ -1070,7 +1077,7 @@ addEventListener('pageshow',()=>veil.classList.remove('on'));
 <script>window.__go=function(u){parent.postMessage({thhGo:String(u)},"*")};<\/script>
 
 <meta charset="utf-8">
-<title>Competitions — TinkerHack 5.0 Roadshow Kottayam</title>
+<title>Competitions — Tink-Her-Hack 5.0 Roadshow Kottayam</title>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@1,9..144,500;1,9..144,800&family=Inter:wght@500;600&display=swap" rel="stylesheet">
 <style>
@@ -1158,7 +1165,7 @@ addEventListener('pageshow',()=>veil.classList.remove('on'));
 <script>window.__go=function(u){parent.postMessage({thhGo:String(u)},"*")};<\/script>
 
 <meta charset="utf-8">
-<title>Stalls — TinkerHack 5.0 Roadshow Kottayam</title>
+<title>Stalls — Tink-Her-Hack 5.0 Roadshow Kottayam</title>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@1,9..144,500;1,9..144,800&family=Inter:wght@500;600&display=swap" rel="stylesheet">
 <style>
